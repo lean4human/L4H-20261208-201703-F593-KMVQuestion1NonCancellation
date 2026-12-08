@@ -24,6 +24,30 @@
           "value": "该等价若成立，只需知道不可分解分量的平衡数，就能判定与给定演化代数取张量积后能否消去该因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero algebra has the empty natural basis. Self-loops give weight 1. Lean checked both cases and places the nondegeneracy premise outside the equivalence.",
+        "correspondence": {
+          "conclusion": "There exist nonisomorphic B and C whose tensors with A are isomorphic if and only if every indecomposable summand of A has balance greater than 1.",
+          "correspondence": "The compiled target has the grouping Nondegenerate A → (NonCancellation A ↔ HighBalance A). All isomorphisms are multiplicative linear equivalences. The frozen English manuscript and the Chinese publication text carry the same hypotheses and biconditional. The Grothendieck-ring wording is equivalent by the additive group completion.",
+          "definitions": "Natural-basis tables encode multiplication and nondegeneracy. The tensor table encodes the tensor product. Signed walks and a common divisor d>1 encode the balance test on each weak component.",
+          "hypotheses": "Fix an arbitrary field and a finite-dimensional nondegenerate A. B and C are finite-dimensional nondegenerate evolution algebras over the same field.",
+          "reviewer": "site-review-blWB0exeCK5_ObNgD8_EYnCU0cDO_6R6I1lXAEQjdoU",
+          "scope": "The statement covers every finite dimension, including zero, with no restriction on the isomorphism along a tensor factor. Theorem A supplies sufficiency. General necessity is the unresolved direction in the checked sources.",
+          "source_statement": "Kaygorodov–Martín González–Viruel, arXiv:2610.22248v1, p. 20, §2.2.1, Question 1 and its source note. Alshatnawi–Costoya–Viruel, arXiv:2607.15154v1, p. 3, Conjecture 1.1 and Remark 1.2."
+        },
+        "dependencies": "Survey Theorem 6 and the originating paper §§2–6 justify the balance and ring reformulations. Theorem A, Definition 8.1, Theorems 11.1 and 13.7 locate the known proof scope.",
+        "domains": "A single arbitrary field k, all finite-dimensional evolution k-algebras with a nonzero square at every natural-basis vector, and ordinary k-algebra isomorphisms.",
+        "evidence": {
+          "audit_sha256": "c2c72b89b71bb928f5b8972af6c15828844a25fcc0eb8e0684284a2919e3809c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9bf1e1040a5b7998125796b325d5bb5caeebdeeb4b15007beaaae15306cba9ca"
+        },
+        "nonvacuity": "The zero algebra, the one-dimensional unit algebra and the unit-weight directed two-cycle are nondegenerate examples over every field.",
+        "preparer": "site-publication-93b5f152538a8d4b8be2c98ced1f0383df8c1b6f",
+        "reviewer": "site-review-blWB0exeCK5_ObNgD8_EYnCU0cDO_6R6I1lXAEQjdoU",
+        "source_sha256": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484",
+        "target_digest": "14bca1c5396f46f38f58a64f5034d434cff61cbd46f1f0ef6d4e7617c4f0c550"
+      },
       "source": {
         "authors": [
           "Idrees Alshatnawi",
@@ -36,7 +60,7 @@
         "revision": "93b5f152538a8d4b8be2c98ced1f0383df8c1b6f",
         "sha256": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14bca1c5396f46f38f58a64f5034d434cff61cbd46f1f0ef6d4e7617c4f0c550"
     }
   }

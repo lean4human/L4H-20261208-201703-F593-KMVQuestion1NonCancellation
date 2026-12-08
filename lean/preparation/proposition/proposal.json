@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a field and let $A$ be a finite-dimensional non-degenerate evolution $k$-algebra.",
+      "id": "ambient",
+      "lean_fragment": "∀ (k : Type u) [Field k] (n : ℕ) (A : Matrix (Fin n) (Fin n) k),\n    KMVQuestion1Nondegenerate A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $B$ and $C$ range over finite-dimensional non-degenerate evolution $k$-algebras",
+      "id": "noncancellation",
+      "lean_fragment": "∃ (m l : ℕ) (B : Matrix (Fin m) (Fin m) k) (C : Matrix (Fin l) (Fin l) k),\n        KMVQuestion1Nondegenerate B ∧ KMVQuestion1Nondegenerate C ∧\n          ¬ KMVQuestion1Iso B C ∧\n          KMVQuestion1Iso (KMVQuestion1Tensor A B) (KMVQuestion1Tensor A C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(\\forall D\\in\\mathcal{I}(A),\\ \\operatorname{bal}(D)>1\\bigr),",
+      "id": "balance",
+      "lean_fragment": "KMVQuestion1HighBalance A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is $[A]$ a zero-divisor in the Grothendieck ring of these algebras, in the sense that it has a nonzero annihilator, exactly when every indecomposable direct summand of $A$ has balance greater than $1$?",
+      "id": "equivalence",
+      "lean_fragment": "KMVQuestion1Nondegenerate A →\n      ((∃ (m l : ℕ) (B : Matrix (Fin m) (Fin m) k) (C : Matrix (Fin l) (Fin l) k),\n        KMVQuestion1Nondegenerate B ∧ KMVQuestion1Nondegenerate C ∧\n          ¬ KMVQuestion1Iso B C ∧\n          KMVQuestion1Iso (KMVQuestion1Tensor A B) (KMVQuestion1Tensor A C)) ↔\n      KMVQuestion1HighBalance A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93b5f152538a8d4b8be2c98ced1f0383df8c1b6f",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition states both directions of the tensor non-cancellation criterion over arbitrary fields. It makes explicit the nondegeneracy hypothesis and the scope of the two isomorphisms.",
+      "credit": "Idrees Alshatnawi, Cristina Costoya and Antonio Viruel proposed Conjecture 1.1 in arXiv:2607.15154v1, p. 3, https://arxiv.org/html/2607.15154v1#S1.Thmtheorem1. Ivan Kaygorodov, Cándido Martín González and Antonio Viruel restated it as Question 1 in arXiv:2610.22248v1, §2.2.1, p. 20, https://arxiv.org/html/2610.22248v1#Thmquestion1.",
+      "motivation": "Tensoring with a fixed evolution algebra can identify distinct isomorphism classes. Question 1 asks whether the balance of the indecomposable summands detects this phenomenon.",
+      "statement": "Let $k$ be a field and let $A$ be a finite-dimensional non-degenerate evolution $k$-algebra. Is it true that\n$$\n\\bigl(\\exists B,C\\ \\bigl[B\\not\\cong C \\land A\\otimes_k B\\cong A\\otimes_k C\\bigr]\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall D\\in\\mathcal{I}(A),\\ \\operatorname{bal}(D)>1\\bigr),\n$$\nwhere $B$ and $C$ range over finite-dimensional non-degenerate evolution $k$-algebras, $\\mathcal{I}(A)$ is the set of indecomposable direct summands of $A$, and $\\operatorname{bal}$ denotes balance?\n\nEquivalently, is $[A]$ a zero-divisor in the Grothendieck ring of these algebras, in the sense that it has a nonzero annihilator, exactly when every indecomposable direct summand of $A$ has balance greater than $1$? The Lean target states the tensor-product equivalence.",
+      "title": "Tensor non-cancellation for evolution algebras (Kaygorodov–Martín González–Viruel, Question 1)"
+    },
+    "zh": {
+      "contribution": "该命题在任意底域上陈述张量不可消去判准的两个方向，并明确固定因子的非退化假设及两个同构命题的范围。",
+      "credit": "Idrees Alshatnawi、Cristina Costoya 与 Antonio Viruel 在 arXiv:2607.15154v1 第 3 页提出猜想 1.1，见 https://arxiv.org/html/2607.15154v1#S1.Thmtheorem1。Ivan Kaygorodov、Cándido Martín González 与 Antonio Viruel 在 arXiv:2610.22248v1 第 20 页第 2.2.1 节将其重述为问题 1，见 https://arxiv.org/html/2610.22248v1#Thmquestion1。",
+      "motivation": "与固定演化代数作张量积，可能使两个不同构的演化代数变得同构。问题 1 询问不可分解分量的平衡数能否判定这种不可消去性。",
+      "statement": "设 $k$ 为域，$A$ 为有限维非退化演化 $k$-代数。下列等价是否成立？\n$$\n\\bigl(\\exists B,C\\ \\bigl[B\\not\\cong C \\land A\\otimes_k B\\cong A\\otimes_k C\\bigr]\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall D\\in\\mathcal{I}(A),\\ \\operatorname{bal}(D)>1\\bigr),\n$$\n其中 $B,C$ 遍历有限维非退化演化 $k$-代数，$\\mathcal{I}(A)$ 是 $A$ 的不可分解直和分量的集合，$\\operatorname{bal}$ 表示平衡数。\n\n等价地，在这些代数的 Grothendieck 环中，$[A]$ 是否恰在 $A$ 的每个不可分解直和分量的平衡数都大于 $1$ 时为零因子？这里的零因子指具有非零零化元的元素。Lean 目标采用张量积形式。",
+      "title": "演化代数张量积的不可消去性（Kaygorodov–Martín González–Viruel，问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-201703-F593-KMVQuestion1NonCancellation",
+  "review_scope": {
+    "boundary_cases": "The zero algebra has the empty natural basis. Self-loops give weight 1. Lean checked both cases and places the nondegeneracy premise outside the equivalence.",
+    "correspondence": {
+      "conclusion": "There exist nonisomorphic B and C whose tensors with A are isomorphic if and only if every indecomposable summand of A has balance greater than 1.",
+      "correspondence": "The compiled target has the grouping Nondegenerate A → (NonCancellation A ↔ HighBalance A). All isomorphisms are multiplicative linear equivalences. The frozen English manuscript and the Chinese publication text carry the same hypotheses and biconditional. The Grothendieck-ring wording is equivalent by the additive group completion.",
+      "definitions": "Natural-basis tables encode multiplication and nondegeneracy. The tensor table encodes the tensor product. Signed walks and a common divisor d>1 encode the balance test on each weak component.",
+      "hypotheses": "Fix an arbitrary field and a finite-dimensional nondegenerate A. B and C are finite-dimensional nondegenerate evolution algebras over the same field.",
+      "reviewer": "site-review-blWB0exeCK5_ObNgD8_EYnCU0cDO_6R6I1lXAEQjdoU",
+      "scope": "The statement covers every finite dimension, including zero, with no restriction on the isomorphism along a tensor factor. Theorem A supplies sufficiency. General necessity is the unresolved direction in the checked sources.",
+      "source_statement": "Kaygorodov–Martín González–Viruel, arXiv:2610.22248v1, p. 20, §2.2.1, Question 1 and its source note. Alshatnawi–Costoya–Viruel, arXiv:2607.15154v1, p. 3, Conjecture 1.1 and Remark 1.2."
+    },
+    "dependencies": "Survey Theorem 6 and the originating paper §§2–6 justify the balance and ring reformulations. Theorem A, Definition 8.1, Theorems 11.1 and 13.7 locate the known proof scope.",
+    "domains": "A single arbitrary field k, all finite-dimensional evolution k-algebras with a nonzero square at every natural-basis vector, and ordinary k-algebra isomorphisms.",
+    "nonvacuity": "The zero algebra, the one-dimensional unit algebra and the unit-weight directed two-cycle are nondegenerate examples over every field.",
+    "preparer": "site-publication-93b5f152538a8d4b8be2c98ced1f0383df8c1b6f",
+    "reviewer": "site-review-blWB0exeCK5_ObNgD8_EYnCU0cDO_6R6I1lXAEQjdoU",
+    "source_sha256": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484",
+    "target_digest": "14bca1c5396f46f38f58a64f5034d434cff61cbd46f1f0ef6d4e7617c4f0c550"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Idrees Alshatnawi",
+      "Cristina Costoya",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.2.1, p. 20, Question 1. Original proposal in arXiv:2607.15154v1, p. 3, Conjecture 1.1.",
+    "path": "README.md",
+    "prior_credit": "Alshatnawi, Costoya and Viruel proposed Conjecture 1.1. Their Theorem A proves that balance greater than 1 in every summand suffices. Their Theorem 11.1 proves cancellation for an indecomposable balance-one factor when the tensor product isomorphism is relative to that factor. Their Theorem 13.7 proves the full criterion for finite direct sums of the unweighted cyclic algebras C_n, with witnesses tested in the full Grothendieck ring. Necessity for unrestricted tensor-product isomorphisms and arbitrary A remains open in the cited sources.",
+    "revision": "93b5f152538a8d4b8be2c98ced1f0383df8c1b6f",
+    "sha256": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484"
+  },
+  "source_digest": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484",
+  "sources": {
+    "README.md": {
+      "sha256": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Data.Int.Basic\n\nuniverse u\n\nvariable {K : Type u} [Field K]\n\n/-- The product on coordinate vectors for the table e_i² = ∑ j, M i j • e_j. -/\ndef KMVQuestion1Product {I : Type} [Fintype I] (M : Matrix I I K)\n    (x y : I → K) : I → K :=\n  fun j => ∑ i, x i * y i * M i j\n\n/-- Each square of a natural basis vector is nonzero. -/\ndef KMVQuestion1Nondegenerate {I : Type} (M : Matrix I I K) : Prop :=\n  ∀ i, ∃ j, M i j ≠ 0\n\n/-- An arbitrary multiplicative linear equivalence, with no basis-preservation condition. -/\ndef KMVQuestion1Iso {I J : Type} [Fintype I] [Fintype J]\n    (M : Matrix I I K) (N : Matrix J J K) : Prop :=\n  ∃ f : (I → K) ≃ₗ[K] (J → K), ∀ x y,\n    f (KMVQuestion1Product M x y) = KMVQuestion1Product N (f x) (f y)\n\n/-- The structure table in the tensor product of two natural bases. -/\ndef KMVQuestion1Tensor {I J : Type} (M : Matrix I I K) (N : Matrix J J K) :\n    Matrix (I × J) (I × J) K :=\n  fun i j => M i.1 j.1 * N i.2 j.2\n\n/-- Finite walks using the support arrows of a table in either direction.\nThe orientation of each traversal is retained, including at a loop. -/\ninductive KMVQuestion1Walk {I : Type} (M : Matrix I I K) : I → I → ℤ → Prop where\n  | nil (i : I) : KMVQuestion1Walk M i i 0\n  | forward {i j l : I} {w : ℤ} (path : KMVQuestion1Walk M i j w)\n      (edge : M j l ≠ 0) : KMVQuestion1Walk M i l (w + 1)\n  | backward {i j l : I} {w : ℤ} (path : KMVQuestion1Walk M i j w)\n      (edge : M l j ≠ 0) : KMVQuestion1Walk M i l (w - 1)\n\n/-- In each weak component, a common divisor greater than one divides every\nclosed-walk weight. For a nondegenerate table this tests whether the\ncomponent's balance is greater than one. -/\ndef KMVQuestion1HighBalance {I : Type} (M : Matrix I I K) : Prop :=\n  ∀ i, ∃ d : ℕ, 1 < d ∧\n    ∀ j, (∃ w : ℤ, KMVQuestion1Walk M i j w) →\n      ∀ w : ℤ, KMVQuestion1Walk M j j w → (d : ℤ) ∣ w\n\n/-- Kaygorodov–Martín González–Viruel, Question 1, in its tensor formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type u) [Field k] (n : ℕ) (A : Matrix (Fin n) (Fin n) k),\n    KMVQuestion1Nondegenerate A →\n      ((∃ (m l : ℕ) (B : Matrix (Fin m) (Fin m) k) (C : Matrix (Fin l) (Fin l) k),\n        KMVQuestion1Nondegenerate B ∧ KMVQuestion1Nondegenerate C ∧\n          ¬ KMVQuestion1Iso B C ∧\n          KMVQuestion1Iso (KMVQuestion1Tensor A B) (KMVQuestion1Tensor A C)) ↔\n      KMVQuestion1HighBalance A)\n",
+    "state": "preparing",
+    "target_digest": "14bca1c5396f46f38f58a64f5034d434cff61cbd46f1f0ef6d4e7617c4f0c550"
+  },
+  "target_id": "proposition"
+}
