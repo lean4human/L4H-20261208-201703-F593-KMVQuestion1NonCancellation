@@ -9,5 +9,35 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-201703-F593-KMVQuestion1NonCancellation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be a field and let $A$ be a finite-dimensional non-degenerate evolution $k$-algebra. Is it true that\n$$\n\\bigl(\\exists B,C\\ \\bigl[B\\not\\cong C \\land A\\otimes_k B\\cong A\\otimes_k C\\bigr]\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall D\\in\\mathcal{I}(A),\\ \\operatorname{bal}(D)>1\\bigr),\n$$\nwhere $B$ and $C$ range over finite-dimensional non-degenerate evolution $k$-algebras, $\\mathcal{I}(A)$ is the set of indecomposable direct summands of $A$, and $\\operatorname{bal}$ denotes balance?\n\nEquivalently, is $[A]$ a zero-divisor in the Grothendieck ring of these algebras, in the sense that it has a nonzero annihilator, exactly when every indecomposable direct summand of $A$ has balance greater than $1$? The Lean target states the tensor-product equivalence.",
+          "title": "Tensor non-cancellation for evolution algebras (Kaygorodov–Martín González–Viruel, Question 1)",
+          "value": "This would determine from the balances of the indecomposable summands exactly when tensoring with a given evolution algebra loses information about the other factor."
+        },
+        "zh": {
+          "statement": "设 $k$ 为域，$A$ 为有限维非退化演化 $k$-代数。下列等价是否成立？\n$$\n\\bigl(\\exists B,C\\ \\bigl[B\\not\\cong C \\land A\\otimes_k B\\cong A\\otimes_k C\\bigr]\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall D\\in\\mathcal{I}(A),\\ \\operatorname{bal}(D)>1\\bigr),\n$$\n其中 $B,C$ 遍历有限维非退化演化 $k$-代数，$\\mathcal{I}(A)$ 是 $A$ 的不可分解直和分量的集合，$\\operatorname{bal}$ 表示平衡数。\n\n等价地，在这些代数的 Grothendieck 环中，$[A]$ 是否恰在 $A$ 的每个不可分解直和分量的平衡数都大于 $1$ 时为零因子？这里的零因子指具有非零零化元的元素。Lean 目标采用张量积形式。",
+          "title": "演化代数张量积的不可消去性（Kaygorodov–Martín González–Viruel，问题 1）",
+          "value": "该等价若成立，只需知道不可分解分量的平衡数，就能判定与给定演化代数取张量积后能否消去该因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Idrees Alshatnawi",
+          "Cristina Costoya",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.2.1, p. 20, Question 1. Original proposal in arXiv:2607.15154v1, p. 3, Conjecture 1.1.",
+        "path": "README.md",
+        "prior_credit": "Alshatnawi, Costoya and Viruel proposed Conjecture 1.1. Their Theorem A proves that balance greater than 1 in every summand suffices. Their Theorem 11.1 proves cancellation for an indecomposable balance-one factor when the tensor product isomorphism is relative to that factor. Their Theorem 13.7 proves the full criterion for finite direct sums of the unweighted cyclic algebras C_n, with witnesses tested in the full Grothendieck ring. Necessity for unrestricted tensor-product isomorphisms and arbitrary A remains open in the cited sources.",
+        "revision": "93b5f152538a8d4b8be2c98ced1f0383df8c1b6f",
+        "sha256": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484"
+      },
+      "state": "preparing",
+      "target_digest": "14bca1c5396f46f38f58a64f5034d434cff61cbd46f1f0ef6d4e7617c4f0c550"
+    }
+  }
 }
