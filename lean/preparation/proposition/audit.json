@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is included by the empty natural basis, as in Alshatnawi–Costoya–Viruel §4. The rational table diag(1,0) is excluded by its zero row.",
+      "clause": "ambient",
+      "conclusion": "Lean's rfl check verifies that the nondegeneracy assumption governs both directions of the biconditional.",
+      "definitions": "Coordinates in a natural basis give e_i e_j = 0 for unequal indices. KMVQuestion1Product extends the basis squares bilinearly. Nondegeneracy says that each row of the table has a nonzero entry.",
+      "dependencies": "The table uses finite sums and vector spaces over a Mathlib field. The common field remains fixed through both sides of the equivalence.",
+      "hypotheses": "A is finite-dimensional and nondegenerate. The implication places nondegeneracy before the entire equivalence.",
+      "nonvacuity": "The rank-one table (1) satisfies nondegeneracy over every field.",
+      "quantifiers": "The field k is arbitrary, and the statement ranges over all finite dimensions n and all natural-basis tables A over k.",
+      "scope_and_credit": "Kaygorodov–Martín González–Viruel, arXiv:2610.22248v1, §2.2.1, Question 1. Alshatnawi–Costoya–Viruel, arXiv:2607.15154v1, §§3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero algebra is a valid witness. A zero or one-dimensional tensor factor is covered by the same product-basis definition.",
+      "clause": "noncancellation",
+      "conclusion": "The existential proposition is exactly failure of tensor cancellation with fixed factor A.",
+      "definitions": "KMVQuestion1Iso imposes the product identity on every pair of coordinate vectors. The tensor table is the entrywise product of the corresponding A and witness table entries in the product basis.",
+      "dependencies": "Natural bases tensor to a natural basis. Multiplicative linear equivalence is the ordinary k-algebra isomorphism for these products.",
+      "hypotheses": "Both witnesses are nondegenerate. Their failure to be isomorphic and the existence of an isomorphism of the two tensor products are conjoined.",
+      "nonvacuity": "For A of dimension zero, choose B=0 and C=k. Their dimensions differ and both tensor products are zero. For the two-cycle C₂, take B=C₂ and C=k⊕k. Both tensor products with C₂ split as two copies of C₂, while B is indecomposable and C is decomposable.",
+      "quantifiers": "The witnesses range over every pair of finite dimensions and natural-basis tables over the same k. Each isomorphism ranges over all multiplicative linear equivalences.",
+      "scope_and_credit": "Survey Question 1 gives the tensor statement. Theorem A of the originating paper gives witnesses in the sufficient direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty table has no components. A nonzero loop yields a closed walk of weight 1 and rules out d>1 in its component.",
+      "clause": "balance",
+      "conclusion": "A common divisor d>1 exists in each component exactly when its positive gcd exceeds one. Weak components correspond to the indecomposable evolution ideals.",
+      "definitions": "Forward and backward support traversals contribute +1 and −1. Reachability describes a weak component. The balance is the gcd of absolute closed-walk weights.",
+      "dependencies": "Survey Theorem 6 supplies the decomposition into evolution ideals. The originating paper gives the signed-walk balance in §2 and establishes basis independence for nondegenerate algebras in Theorem 6.1.",
+      "hypotheses": "Every nonzero component of a nondegenerate table has positive balance, since each vertex has an outgoing arrow and a finite component then has a positive-length directed cycle.",
+      "nonvacuity": "The unit-weight two-cycle has balance 2. The rank-one unit algebra has balance 1.",
+      "quantifiers": "From each vertex i, some natural number d>1 divides every integer weight of every closed walk based at each reachable j.",
+      "scope_and_credit": "Survey Question 1 and Alshatnawi–Costoya–Viruel, arXiv:2607.15154v1, Definitions 2.2 and 2.4, Lemma 2.8 and Theorem 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty direct sum gives the zero algebra, and its class annihilates [k]≠0. For k itself, its class is the identity and its single component has balance 1.",
+      "clause": "equivalence",
+      "conclusion": "The difference [B]−[C] is nonzero exactly when B and C are non-isomorphic. Multiplication by [A] kills it exactly when the tensor products are isomorphic. This identifies the ring wording and the tensor wording.",
+      "definitions": "The additive monoid of isomorphism classes is cancellative by the optimal indecomposable decomposition. Its group completion is injective on classes and any ring element is a difference [B]−[C].",
+      "dependencies": "The originating paper §§4–5 proves the decomposition and Grothendieck-ring construction. Theorem A gives high balance implies non-cancellation. Theorem 11.1 requires a relative isomorphism and Theorem 13.7 proves the criterion for finite direct sums of the unit-weight C_n.",
+      "hypotheses": "The ring is that of finite-dimensional nondegenerate evolution algebras. A zero-divisor in the manuscript has a nonzero annihilator.",
+      "nonvacuity": "The zero algebra and k realize opposite truth values for both clauses over every field.",
+      "quantifiers": "For every nondegenerate A over any field, the existential witness condition is equivalent to the universal component condition.",
+      "scope_and_credit": "The biconditional is Question 1 of the survey and Conjecture 1.1 of Alshatnawi, Costoya and Viruel (July 2026).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9bf1e1040a5b7998125796b325d5bb5caeebdeeb4b15007beaaae15306cba9ca",
+  "repository": "lean4human/L4H-20261208-201703-F593-KMVQuestion1NonCancellation",
+  "reviewer_operation": "site-review-blWB0exeCK5_ObNgD8_EYnCU0cDO_6R6I1lXAEQjdoU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two frozen papers identify the same conjecture. The survey states the arbitrary-field tensor formulation and credits the original authors. The originating paper gives the additive group completion and the equivalent zero-divisor criterion. The frozen manuscript and both publication languages preserve all three nondegeneracy conditions, the existence of nonisomorphic witnesses, unrestricted tensor-product isomorphism and the component condition. Lean's definitional equality check confirms that A's nondegeneracy is an outer premise for the full equivalence. The fixed target and publication copies have matching bytes and digest. The formal proposition records the full open question. Theorem A proves the sufficient implication, while the reverse implication still needs to be resolved for general nondegenerate A having a balance-one summand and unrestricted tensor isomorphisms.",
+  "source_digest": "15167f879e678e878f6dd16e268237bd316b7bb4712b062687cc0fec16bb8484",
+  "target_id": "proposition"
+}
